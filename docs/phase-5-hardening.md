@@ -1,0 +1,5 @@
+# Independent recovery and login protection
+- tools/RecoverBackup.java: standalone Java 21 source launcher decrypts AES-GCM backups without application or database. Refuses existing output and authenticates before writing. Download encrypted object using authorized AWS CLI access, set CLOUDGUARD_STORAGE_KEY securely, then run java tools/RecoverBackup.java backup.enc recovered.sql. Import SQL only into isolated MySQL. Recover file objects using the same utility; metadata and hashes are in the recovered database. Protect plaintext outputs.
+- LoginThrottle: servlet filter limits POST /login to 10 requests per source IP per minute, including successful requests. Bounded in-memory map; resets on restart, not distributed. Behind proxy it may group users; do not trust arbitrary forwarded headers. Production requires edge throttling and account-based controls.
+- Recovery objectives: target RPO 24 hours for daily schedule, not a measured guarantee. RTO must be measured in a timed recovery drill. Failed jobs can increase actual RPO.
+- Tests not run. MFA, email alerts, coordinated snapshots and production deployment remain pending.
