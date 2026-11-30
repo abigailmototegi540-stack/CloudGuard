@@ -16,5 +16,6 @@ See docs/phase-4-recovery.md and docs/phase-5-hardening.md. Use only dummy data 
 - docs/phase-3-monitoring.md
 - docs/phase-4-recovery.md
 - docs/phase-5-hardening.md
+- docs/phase-6-interface.md
 ## Status
-Unverified development prototype. No runtime tests executed yet. MFA, email notifications, coordinated recovery, key rotation and production deployment remain pending. Do not use confidential data.
+Unverified development prototype. No runtime tests executed yet. MFA, SMTP delivery verification, coordinated recovery, key rotation and production deployment remain pending. Do not use confidential data.
