@@ -12,13 +12,16 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 class StatusControllerTest {
     @Autowired MockMvc mvc;
+    @Test void anonymousRedirects() throws Exception { mvc.perform(get("/")).andExpect(status().is3xxRedirection()); }
+    @Test @org.springframework.security.test.context.support.WithMockUser(roles="CLIENT") void clientCannotAccessAdmin() throws Exception { mvc.perform(get("/admin/status")).andExpect(status().isForbidden()); }
+    @Test @org.springframework.security.test.context.support.WithMockUser(roles="ADMIN") void adminCanAccessAdmin() throws Exception { mvc.perform(get("/admin/status")).andExpect(status().isOk()); }
 
-    @Test void statusReportsUp() throws Exception {
+    @Test @org.springframework.security.test.context.support.WithMockUser void statusReportsUp() throws Exception {
         mvc.perform(get("/api/status")).andExpect(status().isOk())
            .andExpect(jsonPath("$.status").value("UP"));
     }
 
-    @Test void homepageIsAvailable() throws Exception {
+    @Test @org.springframework.security.test.context.support.WithMockUser void homepageIsAvailable() throws Exception {
         mvc.perform(get("/")).andExpect(status().isOk());
     }
 }
