@@ -1,0 +1,5 @@
+# CloudGuard architecture
+Browser -> Spring Security -> MVC controllers -> JDBC/MySQL metadata and services -> encrypted local primary / optional S3 backup.
+Trust boundaries: browser/server TLS, server/database, server/AWS. Credentials and encryption key remain outside Git. Users own files; admins monitor and export database backups. Scheduler runs in server process.
+Recovery: retrieve encrypted database and file objects from S3, authenticate/decrypt using tools/RecoverBackup.java, restore SQL into isolated MySQL, reconcile file UUIDs and SHA-256, restore encrypted primary objects to primary directory before restarting. Preserve original encrypted objects; database metadata and files are not a coordinated snapshot.
+Threats: credential guessing, cross-user access, tampering, disk loss, credential theft. Controls: BCrypt, owner queries, CSRF, AES-GCM, SHA-256, rate limiting, TLS profile, private S3 configuration. Residual risks: shared encryption key, no MFA, no immutable audit log, no malware scanning, no coordinated snapshot.
