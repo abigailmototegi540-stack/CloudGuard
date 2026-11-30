@@ -6,6 +6,7 @@ import java.util.*;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 @Component
+@org.springframework.core.annotation.Order(org.springframework.boot.autoconfigure.security.SecurityProperties.DEFAULT_FILTER_ORDER - 1)
 public class LoginThrottle extends OncePerRequestFilter {
  private record Window(long start,int count){}
  private final Map<String,Window> attempts=new HashMap<>();
