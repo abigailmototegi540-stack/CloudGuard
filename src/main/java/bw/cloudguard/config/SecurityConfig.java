@@ -11,7 +11,7 @@ public class SecurityConfig {
  @Bean SecurityFilterChain security(HttpSecurity http) throws Exception {
   return http.authorizeHttpRequests(a -> a.requestMatchers("/register","/login","/style.css").permitAll()
    .requestMatchers("/admin/**").hasRole("ADMIN").anyRequest().authenticated())
-   .formLogin(f -> f.defaultSuccessUrl("/",true))
+   .formLogin(f -> f.loginPage("/login").defaultSuccessUrl("/",true).permitAll())
    .logout(l -> l.logoutSuccessUrl("/login")).build();
  }
 }
