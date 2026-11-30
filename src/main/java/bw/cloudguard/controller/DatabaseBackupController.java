@@ -7,10 +7,10 @@ import java.util.Map;
 @RestController
 @RequestMapping("/admin/database-backups")
 public class DatabaseBackupController {
- private final DatabaseBackupService service;
- public DatabaseBackupController(DatabaseBackupService service){this.service=service;}
- @PostMapping public Map<String,String> backup(){
-  try{return Map.of("status","SUCCESS","object",service.backup());}
-  catch(Exception e){throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"Database backup failed; check server configuration");}
+ private final DatabaseBackupService service; private final bw.cloudguard.service.AuditService audit;
+ public DatabaseBackupController(DatabaseBackupService service,bw.cloudguard.service.AuditService audit){this.service=service;this.audit=audit;}
+ @PostMapping public Map<String,String> backup(java.security.Principal user){
+  try{String key=service.backup();audit.record(user.getName(),"DATABASE_BACKUP",key,"SUCCESS");return Map.of("status","SUCCESS","object",key);}
+  catch(Exception e){audit.record(user.getName(),"DATABASE_BACKUP",null,"FAILED");throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"Database backup failed; check server configuration");}
  }
 }
