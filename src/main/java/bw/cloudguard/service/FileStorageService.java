@@ -52,10 +52,13 @@ public class FileStorageService {
   byte[] packed;
   if(backup && remote.enabled()) packed=remote.get("files/"+id+".enc",10*1024*1024+28);
   else {Path p=path(id,backup);if(Files.size(p)>10*1024*1024+28) throw new IOException("Invalid stored size");packed=Files.readAllBytes(p);}
-  if(packed.length<28) throw new IOException("Invalid encrypted file");
-  byte[] data=cipher(Cipher.DECRYPT_MODE,Arrays.copyOf(packed,12)).doFinal(Arrays.copyOfRange(packed,12,packed.length));
+  byte[] data=decrypt(packed);
   if(!digest(data).equals(expected)) throw new GeneralSecurityException("Integrity check failed");
   return data;
+ }
+ public byte[] decrypt(byte[] packed) throws IOException,GeneralSecurityException {
+  if(packed.length<28) throw new IOException("Invalid encrypted file");
+  return cipher(Cipher.DECRYPT_MODE,Arrays.copyOf(packed,12)).doFinal(Arrays.copyOfRange(packed,12,packed.length));
  }
  public void remove(UUID id,boolean backup) throws IOException {Files.deleteIfExists(path(id,backup));}
 }
