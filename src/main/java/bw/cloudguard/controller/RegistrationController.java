@@ -12,6 +12,7 @@ public class RegistrationController {
  private final JdbcTemplate db;
  private final PasswordEncoder encoder;
  public RegistrationController(JdbcTemplate db, PasswordEncoder encoder){this.db=db;this.encoder=encoder;}
+ @GetMapping("/login") public String login(){return "login";}
  @GetMapping("/register") public String form(){return "register";}
  @PostMapping("/register") public String register(@RequestParam String email,@RequestParam String password,Model model){
   email=email.trim().toLowerCase(Locale.ROOT);
