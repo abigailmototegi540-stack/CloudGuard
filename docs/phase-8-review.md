@@ -1,0 +1,2 @@
+# Static review checkpoint
+Reviewed FileController, file/version templates, index, LoginThrottle, DatabaseBackupService and prior monitoring/security code. Explicitly order login throttle before security; send CSRF header via external upload.js (requires JavaScript); correct storage description. Add Windows setup guide. No runtime tests performed. Outstanding: database dump plaintext temp file and disk size risk, MFA, full key migration, audit reliability, coordinated snapshots, remaining source review. No claim of production readiness.
