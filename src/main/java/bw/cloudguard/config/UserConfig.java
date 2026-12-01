@@ -1,0 +1,15 @@
+package bw.cloudguard.config;
+import javax.sql.DataSource;
+import org.springframework.context.annotation.*;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.jdbc.core.JdbcTemplate;
+@Configuration
+public class UserConfig {
+ @Bean UserDetailsService users(DataSource source){
+  JdbcTemplate db=new JdbcTemplate(source);
+  return username -> db.query("SELECT username,password,enabled,role FROM users WHERE username=?", (rs,n)->User.withUsername(rs.getString("username")).password(rs.getString("password")).disabled(!rs.getBoolean("enabled")).roles(rs.getString("role")).build(),username)
+   .stream().findFirst().orElseThrow(()->new UsernameNotFoundException("User not found"));
+ }
+}

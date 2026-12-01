@@ -1,0 +1,7 @@
+# Windows / IntelliJ installation
+1. Clone the repository and check out phase-1-foundation, not main. Open pom.xml as Maven project. Select JDK 21 for project and Maven runner.
+2. Install MySQL Server and Workbench. As a local administrator execute CREATE DATABASE cloudguard; CREATE USER 'cloudguard_app'@'localhost' IDENTIFIED BY 'replace-with-unique-password'; GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,REFERENCES ON cloudguard.* TO 'cloudguard_app'@'localhost'; Adjust privileges for schema initialization if needed.
+3. In IntelliJ Run > Edit Configurations set CLOUDGUARD_DB_USER=cloudguard_app and CLOUDGUARD_DB_PASSWORD to your password. Generate a random key in PowerShell: $k=New-Object byte[] 32; $rng=[System.Security.Cryptography.RandomNumberGenerator]::Create(); $rng.GetBytes($k); [Convert]::ToBase64String($k). Set CLOUDGUARD_STORAGE_KEY to output. Save key securely outside repo. Do not share run configuration secrets.
+4. When authorized to test, run Maven test, then Spring Boot application. Visit http://localhost:8080/register. Register test user. Promote a test administrator via MySQL UPDATE users SET role='ADMIN' WHERE username='your-test-email'; logout and login.
+5. Follow test-plan.md locally before configuring AWS. For cloud mode see phase-3-offsite.md; AWS charges may apply. Use private test bucket, no real data. For SMTP see phase-6-interface.md.
+6. Resolve failures before merging pull request. No runtime verification has occurred yet.

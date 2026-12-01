@@ -1,0 +1,5 @@
+cloudguard-data/
+.env
+.idea/
+*.iml
+target/
