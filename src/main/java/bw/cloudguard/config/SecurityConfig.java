@@ -9,7 +9,7 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
  @Bean PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder();}
  @Bean SecurityFilterChain security(HttpSecurity http) throws Exception {
-  return http.authorizeHttpRequests(a -> a.requestMatchers("/register","/login","/style.css").permitAll()
+  return http.authorizeHttpRequests(a -> a.requestMatchers("/register","/login","/style.css","/workspace.css").permitAll()
    .requestMatchers("/admin/**").hasRole("ADMIN").requestMatchers("/client/**","/files","/files/**").hasRole("CLIENT").anyRequest().authenticated())
    .addFilterBefore(new org.springframework.web.filter.OncePerRequestFilter(){
     @Override protected void doFilterInternal(jakarta.servlet.http.HttpServletRequest req,jakarta.servlet.http.HttpServletResponse res,jakarta.servlet.FilterChain chain) throws java.io.IOException,jakarta.servlet.ServletException {
