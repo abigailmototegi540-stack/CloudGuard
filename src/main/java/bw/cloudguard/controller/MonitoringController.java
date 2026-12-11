@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class MonitoringController {
  private final JdbcTemplate db;
  public MonitoringController(JdbcTemplate db){this.db=db;}
- @GetMapping("/admin/monitoring") public String monitoring(Model model){
+ @GetMapping({"/admin/monitoring","/admin/dashboard"}) public String monitoring(Model model){
   model.addAttribute("users",db.queryForObject("SELECT COUNT(*) FROM users",Long.class));
   model.addAttribute("files",db.queryForObject("SELECT COUNT(*) FROM stored_files",Long.class));
   model.addAttribute("backed",db.queryForObject("SELECT COUNT(*) FROM stored_files WHERE backed_up=TRUE",Long.class));
