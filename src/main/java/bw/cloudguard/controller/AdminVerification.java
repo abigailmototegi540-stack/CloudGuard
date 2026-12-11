@@ -27,13 +27,13 @@ public class AdminVerification {
  }
  private boolean admin(Authentication a){return a!=null && a.getAuthorities().stream().anyMatch(x->x.getAuthority().equals("ROLE_ADMIN"));}
  @GetMapping public String page(Authentication a,HttpSession s){
-  if(!admin(a)) return "redirect:/";
-  if(a.getName().equals(s.getAttribute("adminVerified"))) return "redirect:/";
+  if(!admin(a)) return "redirect:/client/dashboard";
+  if(a.getName().equals(s.getAttribute("adminVerified"))) return "redirect:/admin/dashboard";
   return "verify-admin";
  }
  @PostMapping("/send") public String send(Authentication a,HttpSession s,Model m){
-  if(!admin(a)) return "redirect:/";
-  if(a.getName().equals(s.getAttribute("adminVerified"))) return "redirect:/";
+  if(!admin(a)) return "redirect:/client/dashboard";
+  if(a.getName().equals(s.getAttribute("adminVerified"))) return "redirect:/admin/dashboard";
   synchronized(AdminVerification.class){
    long now=System.currentTimeMillis();
    if(now<lockedUntil || now-lastSend<60000){m.addAttribute("message","Please wait before requesting another code.");return "verify-admin";}
@@ -54,7 +54,7 @@ public class AdminVerification {
   return "verify-admin";
  }
  @PostMapping public String verify(Authentication a,HttpSession s,HttpServletRequest request,@RequestParam String code,Model m) throws Exception {
-  if(!admin(a)) return "redirect:/";
+  if(!admin(a)) return "redirect:/client/dashboard";
   synchronized(AdminVerification.class){
    long now=System.currentTimeMillis();
    if(now<lockedUntil){m.addAttribute("message","Too many attempts. Try again later.");return "verify-admin";}
@@ -66,7 +66,7 @@ public class AdminVerification {
    s.setAttribute("otpAttempts",attempts);
    if(code.matches("[0-9]{6}") && MessageDigest.isEqual(hash,digest(code))){
     s.removeAttribute("otpHash");s.removeAttribute("otpExpiry");s.removeAttribute("otpUser");s.removeAttribute("otpAttempts");
-    failures=0;request.changeSessionId();s.setAttribute("adminVerified",a.getName());s.setMaxInactiveInterval(900);return "redirect:/";
+    failures=0;request.changeSessionId();s.setAttribute("adminVerified",a.getName());s.setMaxInactiveInterval(900);return "redirect:/admin/dashboard";
    }
    if(++failures>=9){lockedUntil=now+900000;s.removeAttribute("otpHash");}
    if(attempts>=3)s.removeAttribute("otpHash");
