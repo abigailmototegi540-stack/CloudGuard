@@ -9,7 +9,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 public class UserConfig {
  @Bean UserDetailsService users(DataSource source){
   JdbcTemplate db=new JdbcTemplate(source);
-  return username -> db.query("SELECT username,password,enabled,role FROM users WHERE username=?", (rs,n)->User.withUsername(rs.getString("username")).password(rs.getString("password")).disabled(!rs.getBoolean("enabled")).roles(rs.getString("role")).build(),username)
-   .stream().findFirst().orElseThrow(()->new UsernameNotFoundException("User not found"));
+  return username -> { String normalized=username.trim().toLowerCase(java.util.Locale.ROOT); String reserved=System.getenv().getOrDefault("CLOUDGUARD_ADMIN_EMAIL","").trim(); return db.query("SELECT username,password,enabled,role FROM users WHERE username=?", (rs,n)->User.withUsername(rs.getString("username")).password(rs.getString("password")).disabled(!rs.getBoolean("enabled")).roles(rs.getString("role")).build(),normalized)
+   .stream().filter(u -> !normalized.equalsIgnoreCase(reserved) || u.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))).findFirst().orElseThrow(()->new UsernameNotFoundException("User not found")); };
  }
 }
