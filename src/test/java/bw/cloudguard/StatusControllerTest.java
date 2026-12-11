@@ -14,7 +14,9 @@ class StatusControllerTest {
     @Autowired MockMvc mvc;
     @Test void anonymousRedirects() throws Exception { mvc.perform(get("/")).andExpect(status().is3xxRedirection()); }
     @Test @org.springframework.security.test.context.support.WithMockUser(roles="CLIENT") void clientCannotAccessAdmin() throws Exception { mvc.perform(get("/admin/status")).andExpect(status().isForbidden()); }
-    @Test @org.springframework.security.test.context.support.WithMockUser(roles="ADMIN") void adminCanAccessAdmin() throws Exception { mvc.perform(get("/admin/status")).andExpect(status().isOk()); }
+    @Test @org.springframework.security.test.context.support.WithMockUser(roles="ADMIN") void adminCanAccessAdmin() throws Exception { mvc.perform(get("/admin/status").sessionAttr("adminVerified","user")).andExpect(status().isOk()); }
+    @Test @org.springframework.security.test.context.support.WithMockUser(roles="ADMIN") void unverifiedAdminRedirects() throws Exception { mvc.perform(get("/admin/status")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/verify-admin")); }
+    @Test @org.springframework.security.test.context.support.WithMockUser(roles="ADMIN") void unverifiedAdminCannotAccessOtherProtectedRoutes() throws Exception { mvc.perform(get("/api/status")).andExpect(redirectedUrl("/verify-admin")); }
 
     @Test @org.springframework.security.test.context.support.WithMockUser void statusReportsUp() throws Exception {
         mvc.perform(get("/api/status")).andExpect(status().isOk())
