@@ -18,6 +18,10 @@ class StatusControllerTest {
     @Test @org.springframework.security.test.context.support.WithMockUser(roles="ADMIN") void unverifiedAdminRedirects() throws Exception { mvc.perform(get("/admin/status")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/verify-admin")); }
     @Test @org.springframework.security.test.context.support.WithMockUser(roles="ADMIN") void unverifiedAdminCannotAccessOtherProtectedRoutes() throws Exception { mvc.perform(get("/api/status")).andExpect(redirectedUrl("/verify-admin")); }
 
+    @Test @org.springframework.security.test.context.support.WithMockUser(roles="CLIENT") void clientDashboardAvailable() throws Exception { mvc.perform(get("/client/dashboard")).andExpect(status().isOk()).andExpect(view().name("client-dashboard")); }
+    @Test @org.springframework.security.test.context.support.WithMockUser(roles="CLIENT") void clientCannotAccessAdminDashboard() throws Exception { mvc.perform(get("/admin/dashboard")).andExpect(status().isForbidden()); }
+    @Test @org.springframework.security.test.context.support.WithMockUser(roles="ADMIN") void adminCannotAccessClientDashboard() throws Exception { mvc.perform(get("/client/dashboard").sessionAttr("adminVerified","user")).andExpect(status().isForbidden()); }
+    @Test @org.springframework.security.test.context.support.WithMockUser(roles="ADMIN") void verifiedAdminDashboardAvailable() throws Exception { mvc.perform(get("/admin/dashboard").sessionAttr("adminVerified","user")).andExpect(status().isOk()).andExpect(view().name("monitoring")); }
     @Test @org.springframework.security.test.context.support.WithMockUser void statusReportsUp() throws Exception {
         mvc.perform(get("/api/status")).andExpect(status().isOk())
            .andExpect(jsonPath("$.status").value("UP"));
