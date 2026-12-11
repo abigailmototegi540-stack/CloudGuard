@@ -16,6 +16,7 @@ public class RegistrationController {
  @GetMapping("/register") public String form(){return "register";}
  @PostMapping("/register") public String register(@RequestParam String email,@RequestParam String password,Model model){
   email=email.trim().toLowerCase(Locale.ROOT);
+  if(email.equalsIgnoreCase(System.getenv("CLOUDGUARD_ADMIN_EMAIL"))){model.addAttribute("error","Registration unavailable for this email.");return "register";}
   if(email.length()>254 || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$") || password.length()<12 || password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>72){
    model.addAttribute("error","Enter a valid email and a password of at least 12 characters and at most 72 UTF-8 bytes.");return "register";
   }
