@@ -1,0 +1,2 @@
+# File interface redesign
+2026-12-12: user screenshots showed filename overflow, oversized upload controls and missing mobile viewport on version history. Added responsive viewport, wrapping filenames, bounded file inputs, responsive cards, branded navigation, empty states and matching teal styling. Preserved all form actions, CSRF metadata and upload.js, backup/restore/download/revision routes. Browser and functional verification pending. Staging only; temporary storage warning retained.
