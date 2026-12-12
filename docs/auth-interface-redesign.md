@@ -1,0 +1,2 @@
+# Authentication interface redesign
+2026-12-12: redesigned login, registration and administrator OTP with shared responsive split-screen layout, original brand mark, accessible labels and password visibility control. Preserved form actions, field names, validation, CSRF via Thymeleaf and role routing. Added public local CSS/JS assets. No password reset feature added. Verify anonymous assets, login success/error, registration, reserved admin identity, OTP send/verify, logout and mobile layout. Build and browser verification pending; staging only.
