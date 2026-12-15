@@ -1,1 +1,85 @@
 *{box-sizing:border-box}.file-page{margin:0;background:#f6f8fb;color:#14263b;font:15px/1.55 system-ui,sans-serif}.file-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px clamp(16px,5vw,64px);background:#fff;border-bottom:1px solid #e3eaf0}.file-nav a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:650;color:#14263b}.file-nav nav{display:flex;gap:20px}.file-main{width:min(1100px,100%);margin:auto;padding:clamp(14px,4vw,40px);min-width:0}.file-hero{background:linear-gradient(115deg,#dceffb,#e5f8f2);border-radius:20px;padding:clamp(20px,4vw,36px);margin-bottom:24px}.file-hero span{font-size:11px;letter-spacing:1.4px;color:#087f83;font-weight:700}.file-hero h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1px;margin:8px 0}.file-hero p{margin:0;color:#42667a}.file-panel{background:white;border:1px solid #e3eaf0;border-radius:16px;padding:clamp(16px,3vw,26px);min-width:0;max-width:100%;box-shadow:0 3px 12px #14263b06}.file-panel h2,.section-heading{font-size:19px;margin:0 0 12px}.section-heading{margin-top:28px}.muted{color:#61758b;font-size:14px}.upload-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.upload-form label{grid-column:1/-1;font-weight:600}.upload-form input{width:100%;min-width:0;max-width:100%;font:inherit}.file-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.file-card h3{font-size:16px;overflow-wrap:anywhere;word-break:break-word;margin:12px 0}.file-card p{overflow-wrap:anywhere}.file-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#e6f5f3;color:#087f83;font-size:24px}.file-status{display:inline-block;font-size:12px;padding:5px 10px;border-radius:20px;background:#f0f2f5;color:#526478}.file-status.recorded{background:#e6f5f3;color:#086b70}.file-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}.file-actions a,.download-link{font-weight:650;color:#087f83;overflow-wrap:anywhere}.file-actions form{margin:0;min-width:0}.file-page button{background:#087f83;color:white;border:1px solid #087f83;border-radius:9px;padding:11px 14px;font:inherit;font-weight:600;cursor:pointer;white-space:normal}.file-actions button{width:100%;height:100%}.file-page button.outline{background:white;color:#087f83}.back-link{display:inline-block;margin:0 0 16px;color:#087f83;font-weight:650}@media(max-width:600px){.upload-form{grid-template-columns:minmax(0,1fr)}.upload-form button{width:100%}.file-nav nav{width:100%}.file-actions{grid-template-columns:1fr 1fr}}
+/* My Files: put upload and protection status first, including on narrow screens. */
+.my-files-page .file-nav nav { gap: 8px 18px; }
+.my-files-page .file-nav nav a { min-height: 44px; }
+.my-files-page .file-nav a[aria-current="page"] { color: #075e59; }
+.my-files-page .file-hero {
+  margin-bottom: 14px;
+  background: linear-gradient(123deg, #102f45, #0a585b);
+  color: #fff;
+}
+.my-files-page .file-hero span { color: #a9e7dc; }
+.my-files-page .file-hero p { color: #e2f1f7; }
+.my-files-page .file-upload-card { border-color: #a7d6d2; box-shadow: 0 5px 20px #0b645910; }
+.my-files-page .upload-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.my-files-page .upload-heading h2 { margin: 0; }
+.my-files-page .upload-heading p { margin: 2px 0 0; }
+.my-files-page .upload-icon { background: #d9f2ec; color: #075e59; }
+.my-files-page .upload-form { gap: 10px 14px; }
+.my-files-page .upload-picker { display: grid; gap: 6px; min-width: 0; }
+.my-files-page .upload-picker input {
+  min-height: 48px;
+  padding: 4px;
+  border: 1px dashed #8db3b0;
+  border-radius: 9px;
+  background: #f4fbfa;
+  color: #14263b;
+}
+.my-files-page .upload-picker input::file-selector-button {
+  min-height: 40px;
+  margin-right: 6px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #e0efed;
+  color: #104c48;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.my-files-page button { background: #086a64; border-color: #086a64; }
+.my-files-page .file-upload-submit { min-height: 48px; padding-inline: 24px; }
+.my-files-page button:disabled { opacity: .65; cursor: wait; }
+.my-files-page .staging-note { margin: 10px 0 0; }
+.my-files-page .document-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 24px 0 10px; }
+.my-files-page .document-heading h2 { margin: 0; }
+.my-files-page .document-count { color: #506579; font-size: 13px; white-space: nowrap; }
+.my-files-page .empty-files h3, .my-files-page .empty-files p { margin: 0; }
+.my-files-page .empty-files p { margin-top: 3px; }
+.my-files-page .file-card-heading { display: flex; align-items: flex-start; gap: 11px; }
+.my-files-page .file-icon { flex: 0 0 42px; }
+.my-files-page .file-card-text { min-width: 0; }
+.my-files-page .file-card h3 { margin: 0 0 6px; line-height: 1.35; }
+.my-files-page .file-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.my-files-page .file-status { font-weight: 680; }
+.my-files-page .file-status.recorded { color: #135334; background: #e0f3e8; }
+.my-files-page .file-status.pending { color: #694008; background: #fff0d8; }
+.my-files-page .file-actions { margin-top: 14px; gap: 8px; }
+.my-files-page .file-actions a,
+.my-files-page .file-actions button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 9px;
+  border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+}
+.my-files-page .file-actions a,
+.my-files-page .file-actions button.outline {
+  color: #075e59;
+  background: #fff;
+  border: 1px solid #b4d3d1;
+  text-decoration: none;
+}
+.my-files-page .file-actions a:hover,
+.my-files-page .file-actions button.outline:hover { background: #edf8f6; }
+.my-files-page :is(a, button, input):focus-visible { outline: 3px solid #0a7b86; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .my-files-page .file-nav { padding-block: 8px; gap: 2px 16px; }
+  .my-files-page .file-nav nav { width: auto; flex-wrap: wrap; }
+  .my-files-page .file-hero { padding: 17px 18px; }
+  .my-files-page .file-hero h1 { margin: 3px 0; }
+}
